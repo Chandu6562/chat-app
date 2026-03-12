@@ -1,0 +1,181 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+@layer base {
+  :root {
+    --background: 220 16% 96%;
+    --foreground: 220 20% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 20% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 10%;
+
+    --primary: 142 60% 40%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 14% 90%;
+    --secondary-foreground: 220 20% 10%;
+
+    --muted: 220 14% 92%;
+    --muted-foreground: 220 10% 50%;
+
+    --accent: 142 60% 40%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 14% 88%;
+    --input: 220 14% 88%;
+    --ring: 142 60% 40%;
+
+    --radius: 0.75rem;
+
+    /* Chat-specific tokens */
+    --chat-bg: 220 16% 94%;
+    --chat-sidebar: 0 0% 100%;
+    --chat-header: 0 0% 100%;
+    --chat-sent: 142 60% 40%;
+    --chat-sent-foreground: 0 0% 100%;
+    --chat-received: 0 0% 100%;
+    --chat-received-foreground: 220 20% 10%;
+    --chat-input-bg: 0 0% 100%;
+    --chat-hover: 220 14% 95%;
+    --chat-active: 142 60% 95%;
+    --chat-timestamp: 220 10% 60%;
+    --chat-online: 142 70% 45%;
+
+    /* Glass tokens */
+    --glass-bg: 0 0% 100% / 0.55;
+    --glass-border: 0 0% 100% / 0.4;
+    --glass-blur: 16px;
+    --glass-shadow: 0 8px 32px 0 hsl(220 20% 10% / 0.08);
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 220 20% 10%;
+    --sidebar-primary: 142 60% 40%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 14% 95%;
+    --sidebar-accent-foreground: 220 20% 10%;
+    --sidebar-border: 220 14% 88%;
+    --sidebar-ring: 142 60% 40%;
+  }
+
+  .dark {
+    --background: 220 20% 10%;
+    --foreground: 220 14% 90%;
+
+    --card: 220 18% 13%;
+    --card-foreground: 220 14% 90%;
+
+    --popover: 220 18% 13%;
+    --popover-foreground: 220 14% 90%;
+
+    --primary: 142 60% 45%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 16% 18%;
+    --secondary-foreground: 220 14% 90%;
+
+    --muted: 220 16% 18%;
+    --muted-foreground: 220 10% 55%;
+
+    --accent: 142 60% 45%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 16% 20%;
+    --input: 220 16% 20%;
+    --ring: 142 60% 45%;
+
+    --chat-bg: 220 20% 8%;
+    --chat-sidebar: 220 18% 12%;
+    --chat-header: 220 18% 13%;
+    --chat-sent: 142 60% 35%;
+    --chat-sent-foreground: 0 0% 100%;
+    --chat-received: 220 16% 18%;
+    --chat-received-foreground: 220 14% 90%;
+    --chat-input-bg: 220 16% 18%;
+    --chat-hover: 220 16% 16%;
+    --chat-active: 142 60% 15%;
+    --chat-timestamp: 220 10% 50%;
+    --chat-online: 142 70% 50%;
+
+    /* Glass tokens - dark */
+    --glass-bg: 220 18% 13% / 0.5;
+    --glass-border: 220 14% 90% / 0.1;
+    --glass-blur: 20px;
+    --glass-shadow: 0 8px 32px 0 hsl(0 0% 0% / 0.3);
+
+    --sidebar-background: 220 18% 12%;
+    --sidebar-foreground: 220 14% 90%;
+    --sidebar-primary: 142 60% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 16% 16%;
+    --sidebar-accent-foreground: 220 14% 90%;
+    --sidebar-border: 220 16% 20%;
+    --sidebar-ring: 142 60% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, hsl(220 16% 96%), hsl(142 30% 92%), hsl(220 20% 94%));
+    min-height: 100vh;
+  }
+  .dark body {
+    background: linear-gradient(135deg, hsl(220 20% 8%), hsl(240 20% 12%), hsl(220 25% 10%));
+  }
+}
+
+@layer utilities {
+  .glass {
+    background: hsl(var(--glass-bg));
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid hsl(var(--glass-border));
+    box-shadow: var(--glass-shadow);
+  }
+
+  .glass-subtle {
+    background: hsl(var(--glass-bg));
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid hsl(var(--glass-border));
+  }
+
+  .glass-strong {
+    background: hsl(var(--glass-bg));
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid hsl(var(--glass-border));
+    box-shadow: var(--glass-shadow), inset 0 1px 0 0 hsl(0 0% 100% / 0.1);
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--muted)) transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--muted-foreground) / 0.3);
+    border-radius: 3px;
+  }
+}
